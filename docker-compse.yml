@@ -1,0 +1,34 @@
+version: '3.9'
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: travel_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: travel_db
+      MYSQL_USER: travel_user
+      MYSQL_PASSWORD: travel_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  redis:
+    image: redis:7
+    container_name: travel_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  adminer:
+    image: adminer
+    container_name: travel_adminer
+    restart: always
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+
+volumes:
+  mariadb_data:
